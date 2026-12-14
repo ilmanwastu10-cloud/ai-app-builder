@@ -2,6 +2,7 @@ import { createServer } from "node:http";
 import { readFile } from "node:fs/promises";
 import { extname, join, normalize } from "node:path";
 import { fileURLToPath } from "node:url";
+import { startTelegramBot } from "./telegram-bot.mjs";
 
 const root = fileURLToPath(new URL(".", import.meta.url));
 const publicRoot = join(root, "public");
@@ -60,6 +61,12 @@ const providers = {
 };
 
 const projectTargets = new Set(["auto", "python", "linux", "python-linux"]);
+const defaultModels = {
+  openai: "gpt-4o-mini",
+  anthropic: "claude-3-5-haiku-latest",
+  gemini: "gemini-2.0-flash",
+  deepseek: "deepseek-chat",
+};
 
 function systemPrompt(language, target) {
   const responseLanguage = language === "id" ? "Indonesian" : "English";
@@ -207,4 +214,28 @@ const server = createServer(async (request, response) => {
 
 server.listen(port, "127.0.0.1", () => {
   console.log(`AI App Builder available at http://127.0.0.1:${port}`);
+  const token = process.env.TELEGRAM_BOT_TOKEN;
+  if (!token) return;
+
+  const provider = process.env.AI_PROVIDER || "openai";
+  if (!Object.hasOwn(providers, provider)) {
+    console.error("Telegram bot not started: AI_PROVIDER must be openai, anthropic, gemini, or deepseek.");
+    return;
+  }
+  const allowedUserIds = (process.env.TELEGRAM_ALLOWED_USER_IDS || "")
+    .split(",")
+    .map((id) => id.trim())
+    .filter((id) => /^\d+$/.test(id));
+  if (!allowedUserIds.length) {
+    console.warn("Telegram bot is starting with AI access disabled for everyone. Send /id, add that ID to TELEGRAM_ALLOWED_USER_IDS, and restart.");
+  }
+  startTelegramBot({
+    token,
+    provider,
+    model: process.env.AI_MODEL || defaultModels[provider],
+    apiKey: process.env.AI_API_KEY || "",
+    allowedUserIds,
+    port,
+  });
+  console.log(`Telegram polling enabled (${provider}; ${allowedUserIds.length} allowed user(s)).`);
 });
