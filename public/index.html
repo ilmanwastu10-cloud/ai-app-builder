@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#10131b" />
+    <title>Forge — AI App Builder</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="shell">
+      <aside class="sidebar">
+        <a class="brand" href="/" aria-label="Forge home"><span class="brand-icon">F</span><span>forge<span class="brand-dot">.</span></span></a>
+        <button class="new-project" id="new-project"><span>＋</span><span data-i18n="newProject">Proyek baru</span></button>
+        <div class="side-label" data-i18n="workspace">WORKSPACE</div>
+        <nav class="project-list" id="project-list" aria-label="Saved projects"></nav>
+        <div class="sidebar-bottom">
+          <div class="storage-note"><span class="storage-icon">◇</span><span><b data-i18n="localStorage">Penyimpanan lokal</b><small data-i18n="localStorageNote">Data tersimpan di browser ini</small></span></div>
+          <div class="profile"><span class="avatar">A</span><span><b>AI Builder</b><small data-i18n="personalWorkspace">Personal workspace</small></span><span class="more">•••</span></div>
+        </div>
+      </aside>
+
+      <main class="main">
+        <header class="topbar">
+          <div class="breadcrumbs"><span data-i18n="workspace">Workspace</span><span class="crumb-sep">/</span><b id="crumb-project" data-i18n="newProject">Proyek baru</b></div>
+          <div class="top-actions">
+            <span class="status"><i></i><span data-i18n="localMode">Mode lokal</span></span>
+            <button class="language" id="language-toggle" aria-label="Switch language">ID <span>⌄</span></button>
+          </div>
+        </header>
+
+        <section class="content">
+          <div class="welcome" id="welcome">
+            <div class="eyebrow"><span class="spark">✳</span><span data-i18n="eyebrow">AI-POWERED DEVELOPMENT</span></div>
+            <h1 data-i18n="headline">Dari ide ke <span class="gradient">aplikasi nyata.</span></h1>
+            <p class="welcome-copy" data-i18n="subheadline">Jelaskan apa yang ingin kamu bangun. AI akan membantu merancang arsitektur dan menghasilkan kode yang siap kamu kembangkan.</p>
+            <div class="prompt-box">
+              <label for="prompt" class="sr-only" data-i18n="promptLabel">Deskripsikan aplikasi atau bot yang ingin dibuat</label>
+              <textarea id="prompt" rows="4" maxlength="20000" data-i18n-placeholder="promptPlaceholder" placeholder="Contoh: Buat bot Discord untuk mengelola jadwal belajar, dengan perintah slash, pengingat otomatis, dan database SQLite..."></textarea>
+              <div class="prompt-footer">
+                <span class="prompt-hint"><kbd>⌘</kbd> <span data-i18n="promptHint">untuk ide yang lebih detail, jelaskan fitur dan platform</span></span>
+                <button class="build-button" id="build-button"><span class="build-symbol">✳</span><span data-i18n="build">Bangun aplikasi</span><span class="arrow">↗</span></button>
+              </div>
+            </div>
+            <div class="examples">
+              <span class="examples-label" data-i18n="tryPrompt">MULAI DENGAN IDE</span>
+              <button class="example" data-prompt="Buat aplikasi web pencatat kebiasaan dengan dashboard, target mingguan, visualisasi progres, dan penyimpanan lokal. Gunakan HTML, CSS, dan JavaScript tanpa framework.">✦ <span data-i18n="example1">Habit tracker web</span></button>
+              <button class="example" data-prompt="Buat bot Discord untuk FAQ komunitas: slash command /faq, kategori pertanyaan, respons embed, konfigurasi melalui file .env, dan panduan deployment. Gunakan discord.js v14.">⌘ <span data-i18n="example2">Bot komunitas</span></button>
+              <button class="example" data-prompt="Buat REST API untuk manajemen tugas dengan autentikasi, CRUD, validasi input, dokumentasi endpoint, dan test dasar. Gunakan Node.js, Express, dan SQLite.">⌁ <span data-i18n="example3">REST API</span></button>
+              <button class="example" data-prompt="Buat aplikasi Python CLI untuk mengelola tugas dengan package modular, penyimpanan SQLite, validasi, pytest, pyproject.toml, dan panduan setup Linux menggunakan venv.">⌘ <span data-i18n="example4">Python CLI</span></button>
+              <button class="example" data-prompt="Buat tool Linux berbasis Bash untuk memeriksa penggunaan disk dan memberi peringatan. Sertakan struktur proyek yang rapi, pemeriksaan dependensi, dukungan Ubuntu/Debian, opsi dry-run bila ada perubahan, dan instruksi tes yang aman.">⌁ <span data-i18n="example5">Linux tool</span></button>
+            </div>
+          </div>
+
+          <section class="result-section hidden" id="result-section">
+            <div class="result-heading"><div><div class="eyebrow"><span class="spark">✳</span><span data-i18n="generated">GENERATED PROJECT</span></div><h2 id="result-title"></h2></div><button class="download-button" id="download-button">↓ <span data-i18n="download">Unduh hasil</span></button></div>
+            <div class="result-card"><div class="result-toolbar"><div class="result-tab"><span class="file-icon">▤</span><span data-i18n="projectPlan">Project plan & source</span></div><button id="copy-button" class="copy-button">▢ <span data-i18n="copy">Salin</span></button></div><pre id="result-output"></pre></div>
+            <p class="safety-note"><span>ⓘ</span><span data-i18n="safety">Tinjau dan uji kode sebelum digunakan. Kode yang dihasilkan tidak dijalankan atau di-deploy oleh aplikasi ini.</span></p>
+          </section>
+        </section>
+        <footer class="footer"><span data-i18n="footer">Dirancang untuk membangun dengan lebih cerdas.</span><span>✳ <span data-i18n="providerNote">Pilih provider AI di pengaturan</span></span></footer>
+      </main>
+
+      <aside class="settings">
+        <div class="settings-head"><div><span class="settings-icon">⚙</span><b data-i18n="settings">Pengaturan</b></div><span class="settings-more">•••</span></div>
+        <div class="settings-content">
+          <div class="field-label" data-i18n="aiProvider">PROVIDER AI</div>
+          <label class="select-wrap"><span class="provider-mark" id="provider-mark">◎</span><select id="provider">
+            <option value="openai">OpenAI</option><option value="anthropic">Anthropic</option><option value="gemini">Google Gemini</option><option value="deepseek">DeepSeek</option>
+          </select><span class="select-arrow">⌄</span></label>
+          <div class="field-label field-gap" data-i18n="model">MODEL</div>
+          <input id="model" type="text" value="gpt-4o-mini" autocomplete="off" />
+          <div class="field-label field-gap" data-i18n="projectTarget">TARGET PROYEK</div>
+          <label class="select-wrap target-select"><span class="provider-mark">⌘</span><select id="project-target">
+            <option value="auto" data-i18n="targetAuto">Otomatis</option>
+            <option value="python">Python</option>
+            <option value="linux">Linux / Shell</option>
+            <option value="python-linux">Python di Linux</option>
+          </select><span class="select-arrow">⌄</span></label>
+          <div class="field-label field-gap" data-i18n="apiKey">API KEY</div>
+          <div class="key-field"><input id="api-key" type="password" placeholder="sk-••••••••••••" autocomplete="off" /><button id="toggle-key" aria-label="Show API key">◉</button></div>
+          <p class="field-help" data-i18n="keyHelp">Key hanya digunakan untuk request ini dan tidak disimpan.</p>
+          <div class="divider"></div>
+          <div class="field-label" data-i18n="outputLanguage">BAHASA OUTPUT</div>
+          <div class="language-options"><button class="language-option selected" data-language="id">🇮🇩 <span>Indonesia</span></button><button class="language-option" data-language="en">🇬🇧 <span>English</span></button></div>
+          <div class="provider-card"><span class="provider-card-icon">✳</span><div><b data-i18n="freeTier">Free tier tersedia</b><p data-i18n="freeTierNote">Kuota dan biaya ditentukan provider. Tidak ada jaminan penggunaan tanpa batas.</p></div></div>
+        </div>
+        <div class="settings-bottom"><span class="secure-icon">◈</span><span data-i18n="secureNote">Request dikirim langsung ke provider AI</span></div>
+      </aside>
+    </div>
+    <div class="toast hidden" id="toast" role="status"></div>
+    <script src="/app.js" defer></script>
+  </body>
+</html>
